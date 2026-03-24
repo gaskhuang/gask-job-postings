@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZONETECH Technology — 職缺招募</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --ink: #0d0d0d;
+    --bg: #f5f2ec;
+    --accent: #c8431a;
+    --accent2: #1a4fc8;
+    --accent3: #1a8a3c;
+    --muted: #7a7568;
+    --card: #ffffff;
+    --border: #d8d3ca;
+    --tag-bg: #ede9e2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 48px 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border: 40px solid rgba(200,67,26,0.18);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 30%;
+    width: 160px; height: 160px;
+    border: 24px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .company-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-size: 2.4rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  header p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    max-width: 600px;
+    font-weight: 300;
+  }
+  .position-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 8px 18px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .job-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  .job-header {
+    padding: 36px 44px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .job-level-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-weight: 500;
+    white-space: nowrap;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+  .badge-senior  { background: #fde8e1; color: #c8431a; }
+  .badge-manager { background: #e1e8fd; color: #1a4fc8; }
+  .badge-junior  { background: #e1fde8; color: #1a7a35; }
+
+  .job-title {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .title-senior  { color: var(--accent); }
+  .title-manager { color: var(--accent2); }
+  .title-junior  { color: var(--accent3); }
+
+  .job-subtitle { color: var(--muted); font-size: 0.9rem; font-weight: 400; }
+
+  .job-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    min-width: 180px;
+  }
+  .meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .salary-range {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: -0.01em;
+  }
+
+  .job-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .job-section {
+    padding: 36px 44px;
+    border-right: 1px solid var(--border);
+  }
+  .job-section:last-child, .job-section.full-width { border-right: none; }
+  .job-section.full-width {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .job-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .job-list li {
+    font-size: 0.9rem;
+    padding-left: 18px;
+    position: relative;
+    color: #2a2a2a;
+    line-height: 1.6;
+  }
+  .job-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8em;
+    top: 2px;
+  }
+
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 5px 12px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .skill-tag.core     { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .skill-tag.accent-r { background: #fde8e1; border-color: #f4c4b4; color: #a33210; }
+  .skill-tag.accent-b { background: #e1e8fd; border-color: #b4c4f4; color: #1a35a0; }
+  .skill-tag.accent-g { background: #e1fde8; border-color: #b4f4c0; color: #1a6a30; }
+
+  .highlight-row {
+    grid-column: 1 / -1;
+    background: var(--ink);
+    color: #fff;
+    padding: 24px 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .highlight-item { display: flex; flex-direction: column; gap: 4px; }
+  .highlight-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  .highlight-value { font-size: 0.95rem; font-weight: 500; }
+
+  .apply-row {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    padding: 28px 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .apply-note { font-size: 0.85rem; color: var(--muted); font-weight: 300; }
+  .apply-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 32px;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s;
+  }
+  .apply-btn:hover { opacity: 0.8; }
+  .apply-btn.btn-r { background: var(--accent);  color: #fff; }
+  .apply-btn.btn-b { background: var(--accent2); color: #fff; }
+  .apply-btn.btn-g { background: var(--accent3); color: #fff; }
+
+  .section-divider { display: flex; align-items: center; gap: 16px; }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 36px 24px 32px; }
+    header h1 { font-size: 1.7rem; }
+    main { padding: 40px 16px; gap: 48px; }
+    .job-header { padding: 28px 24px 24px; flex-direction: column; }
+    .job-meta { align-items: flex-start; }
+    .job-body { grid-template-columns: 1fr; }
+    .job-section { padding: 28px 24px; border-right: none; border-bottom: 1px solid var(--border); }
+    .job-section.full-width { border-top: none; }
+    .highlight-row, .apply-row { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="company-tag">ZONETECH Technology</div>
+  <h1>我們正在尋找<br>下一位夥伴</h1>
+  <p>企業無線網路 × NAS 雲端儲存 × 資訊委外 — ZONETECH Technology，持續擴編中</p>
+  <div class="position-nav">
+    <a href="#senior" class="nav-btn">資深工程師</a>
+    <a href="#junior" class="nav-btn">助理工程師</a>
+    <a href="#manager" class="nav-btn">工程師主管</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══════════════════ 職位一：資深工程師 ══════════════════ -->
+  <div class="job-card" id="senior">
+    <div class="job-header">
+      <div>
+        <div class="job-level-badge badge-senior">Senior Level</div>
+        <h2 class="job-title title-senior">資深網路／系統工程師</h2>
+        <p class="job-subtitle">Network & System Engineer — Senior｜台北／新北｜全職</p>
+      </div>
+      <div class="job-meta">
+        <span class="meta-item">工作年資需求</span>
+        <span class="salary-range">5 ~ 10 年</span>
+        <span class="meta-item" style="margin-top:8px">月薪範圍</span>
+        <span class="salary-range">55,000 – 80,000</span>
+      </div>
+    </div>
+
+    <div class="job-body">
+
+      <div class="job-section">
+        <div class="section-label">職位說明</div>
+        <ul class="job-list">
+          <li>獨立規劃並執行客戶企業無線網路建置專案，使用 Ubiquiti UniFi 進行大坪數、跨樓層、地下室等複雜場域部署</li>
+          <li>負責 FortiGate / Palo Alto / MikroTik 防火牆安裝、設定、Multi-WAN 負載平衡與 VPN 維護</li>
+          <li>規劃並建置 QNAP / Synology 企業 NAS，含備份排程、RAID 管理與異地備援</li>
+          <li>負責資訊委外合約客戶的例行維護（電腦 / 網路 / 儲存三位一體），確保 3 小時內判斷、12 小時到府處理</li>
+          <li>撰寫技術文件、現場勘查報告與客戶專案結案 SOP</li>
+        </ul>
+      </div>
+
+      <div class="job-section">
+        <div class="section-label">應徵條件</div>
+        <ul class="job-list">
+          <li>具 5 年以上企業網路或系統維運實務經驗</li>
+          <li>熟悉 Ubiquiti UniFi（Controller 管理、AP 部署、無縫漫遊設定），能獨立處理大型場域無線規劃</li>
+          <li>具備 FortiGate、Palo Alto 或 MikroTik 防火牆實務設定經驗，包含 Multi-WAN、頻寬合併、VPN 建置</li>
+          <li>熟悉 QNAP 或 Synology NAS 管理，含 RAID、ACL 權限設定、備份排程與磁碟故障排除</li>
+          <li>具備良好客戶溝通能力，能現場進行技術說明與簡易故障排除教學</li>
+          <li>持有 Ubiquiti UBWA / UEWA、Fortinet NSE 或相關網路證照者優先</li>
+        </ul>
+      </div>
+
+      <div class="job-section full-width">
+        <div class="section-label">核心技術標籤</div>
+        <div class="skills-grid">
+          <span class="skill-tag core">Ubiquiti UniFi</span>
+          <span class="skill-tag core">FortiGate 防火牆</span>
+          <span class="skill-tag core">QNAP / Synology NAS</span>
+          <span class="skill-tag accent-r">Palo Alto NGFW</span>
+          <span class="skill-tag accent-r">MikroTik RouterOS</span>
+          <span class="skill-tag accent-r">Multi-WAN 負載平衡</span>
+          <span class="skill-tag accent-r">VPN（IPSec / SSL）</span>
+          <span class="skill-tag accent-r">大場域無線規劃</span>
+          <span class="skill-tag">RAID / 備份排程</span>
+          <span class="skill-tag">資訊委外合約維護</span>
+          <span class="skill-tag">VLAN 架構設計</span>
+          <span class="skill-tag">無縫漫遊設定</span>
+          <span class="skill-tag">Windows Server AD</span>
+        </div>
+      </div>
+
+      <div class="highlight-row">
+        <div class="highlight-item">
+          <span class="highlight-label">工作地點</span>
+          <span class="highlight-value">台北市 / 新北市（含外縣市客戶現場）</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-label">上班時間</span>
+          <span class="highlight-value">日班 週一至週五，彈性出差</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-label">出差頻率</span>
+          <span class="highlight-value">依專案需求，北台灣為主</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-label">晉升路徑</span>
+          <span class="highlight-value">技術顧問 → 技術主任 → 工程師主管</span>
+        </div>
+      </div>
+
+      <div class="job-section">
+        <div class="section-label">加分項目</div>
+        <ul class="job-list">
+          <li>具備 Ubiquiti UBWA / UEWA 認證，或 UniFi 大型場域（50 台 AP 以上）部署實績</li>
+          <li>具備 Palo Alto PCNSA / PCNSE 或 MikroTik MTCNA / MTCRE 認證</li>
+          <li>有企業資訊委外合約（含 SLA 管理）簽訂與執行經驗</li>
+          <li>熟悉 Linux 系統基礎操作（CentOS / Ubuntu）</li>
+        </ul>
+      </div>
+
+      <div class="job-section">
+        <div class="section-label">我們提供</div>
+        <ul class="job-list">
+          <li>具競爭力月薪 55,000 – 80,000（依經歷核薪）</li>
+          <li>年終獎金與績效分紅機制</li>
+          <li>Ubiquiti、Fortinet、Palo Alto 原廠教育訓練補助</li>
+          <li>考取相關證照全額補助並加給</li>
+          <li>專案獎金制度，貢獻直接反映報酬</li>
+          <li>彈性辦公與扁平管理文化</li>
+        </ul>
+      </div>
+
+      <div class="apply-row">
+        <p class="apply-note">請備妥個人履歷及近期工作專案說明，主旨請標註【應徵｜資深工程師】</p>
+        <a href="mailto:service@zonetech.tw?subject=應徵｜資深網路系統工程師" class="apply-btn btn-r">立即應徵</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">Position 02</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- ══════════════════ 職位二：助理工程師 ══════════════════ -->
+  <div class="job-card" id="junior">
+    <div class="job-header">
+      <div>
+        <div class="job-level-badge badge-junior">Entry / Junior Level</div>
+        <h2 class="job-title title-junior">助理工程師</h2>
+        <p class="job-subtitle">Associate IT Engineer｜台北／新北｜全職</p>
+      </div>
+      <div class="job-meta">
+        <span class="meta-item">工作年資需求</span>
+        <span class="salary-range">0 ~ 3 年</span>
+        <span class="meta-item" style="margin-top:8px">月薪範圍</span>
+        <span class="salary-range">35,000 – 48,000</span>
+      </div>
+    </div>
+
+    <div class="job-body">
+
+      <div class="job-section">
+        <div class="section-label">職位說明</div>
+        <ul class="job-list">
+          <li>協助資深工程師執行客戶網路設備安裝、設定與現場佈線作業</li>
+          <li>處理客戶端電腦軟硬體故障排除、系統重灌與周邊設備安裝（Help Desk）</li>
+          <li>協助交換器、路由器、無線 AP 的基礎設定與測試驗收</li>
+          <li>NAS 設備初始設定、使用者帳號建立與基礎備份排程設定</li>
+          <li>Windows Server、Active Directory 帳號管理與群組原則協助維護</li>
+          <li>記錄工作日誌、整理客戶設備清冊與維護報告</li>
+          <li>配合現場勘查、協助專案驗收與客戶教育訓練</li>
+        </ul>
+      </div>
+
+      <div class="job-section">
+        <div class="section-label">應徵條件</div>
+        <ul class="job-list">
+          <li>資訊、電子、通訊相關科系畢業（在學末年含實習亦可）</li>
+          <li>具備 TCP/IP、DHCP、DNS、VLAN 基本概念</li>
+          <li>能獨立操作 Windows 10/11、Windows Server 基礎功能</li>
+          <li>具備電腦硬體組裝、網路線製作等基本技能</li>
+          <li>認真負責、學習意願強、具備良好溝通禮儀</li>
+          <li>能接受台灣北部區域客戶現場出差（含偶爾中南部專案支援）</li>
+          <li>具電腦硬體裝修丙級證照者優先</li>
+        </ul>
+      </div>
+
+      <div class="job-section full-width">
+        <div class="section-label">具備以下技能將加速晉升</div>
+        <div class="skills-grid">
+          <span class="skill-tag core">網路線製作 / 佈線</span>
+          <span class="skill-tag core">Windows Server 基礎</span>
+          <span class="skill-tag accent-g">FortiGate 基礎操作</span>
+          <span class="skill-tag accent-g">DrayTek 防火牆基礎</span>
+          <span class="skill-tag accent-g">MikroTik Winbox 基礎</span>
+          <span class="skill-tag accent-g">UniFi AP 安裝部署</span>
+          <span class="skill-tag">VLAN 基礎設定</span>
+          <span class="skill-tag">NAS 設定（QNAP / Synology）</span>
+          <span class="skill-tag">Active Directory 帳號管理</span>
+          <span class="skill-tag">電腦組裝 / 維修</span>
+          <span class="skill-tag">VPN 基礎連線設定</span>
+          <span class="skill-tag">Linux 基礎操作</span>
+          <span class="skill-tag">文件撰寫能力</span>
+        </div>
+      </div>
+
+      <div class="highlight-row">
+        <div class="highlight-item">
+          <span class="highlight-label">培訓計畫</span>
+          <span class="highlight-value">6 個月結構化技術培訓</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-label">師徒制度</span>
+          <span class="highlight-value">資深工程師 1 對 1 帶領</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-label">目標證照</span>
+          <span class="highlight-value">MTCNA / NSE4 / UBWA</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-label">晉升時程</span>
+          <span class="highlight-value">優秀表現 1.5 – 2 年晉升工程師</span>
+        </div>
+      </div>
+
+      <div class="job-section">
+        <div class="section-label">公司給你的承諾</div>
+        <ul class="job-list">
+          <li>月薪 35,000 – 48,000 起薪（依學歷與相關經驗核薪）</li>
+          <li>試用期滿後依表現調薪，不讓認真的人吃虧</li>
+          <li>MikroTik MTCNA、Fortinet NSE 認證費用全額補助</li>
+          <li>通過證照後給予固定月薪加給</li>
+          <li>真實參與企業專案，不會讓你只做打雜工作</li>
+          <li>扁平組織，意見被聽見，成長看得到</li>
+        </ul>
+      </div>
+
+      <div class="job-section">
+        <div class="section-label">我們希望你是這樣的人</div>
+        <ul class="job-list">
+          <li>遇到不懂的問題，第一反應是「我去查一查」而不是「這不是我的事」</li>
+          <li>客戶現場出了問題，能保持冷靜並主動回報</li>
+          <li>對網路和系統有天生的好奇心，週末偶爾也會自己架設 Lab</li>
+          <li>重視細節，能確認設備標籤、文件紀錄做得整齊正確</li>
+          <li>把每次現場經驗當成學習機會，不怕做苦工但要知道為什麼這樣做</li>
+        </ul>
+      </div>
+
+      <div class="apply-row">
+        <p class="apply-note">歡迎應屆畢業生或轉職者投遞，請說明學習動機與對網路/IT 領域的興趣，比漂亮的履歷更重要</p>
+        <a href="mailto:service@zonetech.tw?subject=應徵｜助理工程師" class="apply-btn btn-g">立即應徵</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">Position 03</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- ══════════════════ 職位三：工程師主管 ══════════════════ -->
+  <div class="job-card" id="manager">
+    <div class="job-header">
+      <div>
+        <div class="job-level-badge badge-manager">Management Level</div>
+        <h2 class="job-title title-manager">IT 工程師主管</h2>
+        <p class="job-subtitle">IT Engineering Manager｜台北／新北｜全職</p>
+      </div>
+      <div class="job-meta">
+        <span class="meta-item">工作年資需求</span>
+        <span class="salary-range">10 年以上</span>
+        <span class="meta-item" style="margin-top:8px">月薪範圍</span>
+        <span class="salary-range">70,000 – 100,000</span>
+      </div>
+    </div>
+
+    <div class="job-body">
+
+      <div class="job-section">
+        <div class="section-label">職位說明</div>
+        <ul class="job-list">
+          <li>領導工程團隊（3 – 8 人），統籌無線網路建置、NAS 儲存規劃、防火牆維護等跨產品線專案交付</li>
+          <li>主導資訊委外合約客戶關係，建立 SLA 追蹤機制，確保電腦 / 網路 / 儲存三位一體維護品質</li>
+          <li>與業務團隊協作，參與客戶需求評估、Ubiquiti / FortiGate / QNAP 等產品技術提案與報價審核</li>
+          <li>建立標準化工程流程（場勘 SOP、安裝驗收文件、客戶教育訓練腳本）與品質管控機制</li>
+          <li>定期向管理層匯報專案狀態、設備庫存、工程師產能與客戶滿意度指標</li>
+          <li>主導重大故障（網路中斷、NAS 陣列損毀）的緊急應變與根因分析</li>
+        </ul>
+      </div>
+
+      <div class="job-section">
+        <div class="section-label">應徵條件</div>
+        <ul class="job-list">
+          <li>具 10 年以上 IT 工程師資歷，其中至少 3 年主管或技術領導經驗</li>
+          <li>深度熟悉 ZONETECH 三大服務領域：UniFi 無線網路、QNAP / Synology NAS、FortiGate / Palo Alto / MikroTik 防火牆</li>
+          <li>具備企業資訊委外合約的執行與管理經驗，能獨立主導年度維護計畫</li>
+          <li>能清晰進行技術提案與客戶簡報，具備商業思維及設備成本控管能力</li>
+          <li>優秀的跨部門協作能力，能有效協調業務、工程師與客戶三方需求</li>
+        </ul>
+      </div>
+
+      <div class="job-section full-width">
+        <div class="section-label">核心技術與管理能力標籤</div>
+        <div class="skills-grid">
+          <span class="skill-tag core">團隊領導與人才培育</span>
+          <span class="skill-tag core">IT 服務交付管理</span>
+          <span class="skill-tag core">資訊委外合約管理</span>
+          <span class="skill-tag accent-b">Ubiquiti UniFi 大場域</span>
+          <span class="skill-tag accent-b">FortiGate / Palo Alto / MikroTik</span>
+          <span class="skill-tag accent-b">QNAP / Synology NAS</span>
+          <span class="skill-tag">Multi-WAN 架構</span>
+          <span class="skill-tag">SLA / KPI 管理</span>
+          <span class="skill-tag">技術提案 / 客戶簡報</span>
+        </div>
+      </div>
+
+      <div class="highlight-row">
+        <div class="highlight-item">
+          <span class="highlight-label">直屬上級</span>
+          <span class="highlight-value">總經理 / 技術總監</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-label">管理人數</span>
+          <span class="highlight-value">3 – 8 名工程師</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-label">客戶類型</span>
+          <span class="highlight-value">中大型企業、製造業、服務業</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-label">決策空間</span>
+          <span class="highlight-value">技術選型與專案規劃均有實質話語權</span>
+        </div>
+      </div>
+
+      <div class="job-section">
+        <div class="section-label">加分項目</div>
+        <ul class="job-list">
+          <li>具備 Ubiquiti UBWA / UEWA 認證或主導過 100 台 AP 以上大場域部署案</li>
+          <li>具備 Palo Alto PCNSA / PCNSE 或 MikroTik MTCNA / MTCRE 認證</li>
+          <li>具備 PMP 或 PRINCE2 專案管理認證尤佳</li>
+          <li>曾主導跨縣市多點資訊委外服務合約的執行與稽核</li>
+        </ul>
+      </div>
+
+      <div class="job-section">
+        <div class="section-label">我們提供</div>
+        <ul class="job-list">
+          <li>月薪 70,000 – 100,000（視資歷與管理規模面議）</li>
+          <li>年終獎金 + 業績連動分紅</li>
+          <li>高度自主的技術決策空間</li>
+          <li>原廠進階認證培訓補助</li>
+          <li>公司持續成長，晉升為技術總監的明確路徑</li>
+          <li>具彈性的工作文化，不只要執行者，更重視思考者</li>
+        </ul>
+      </div>
+
+      <div class="apply-row">
+        <p class="apply-note">歡迎附上過去帶領的代表性專案或管理成果說明，更有助於面試安排</p>
+        <a href="mailto:service@zonetech.tw?subject=應徵｜IT工程師主管" class="apply-btn btn-b">立即應徵</a>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  ZONETECH Technology &nbsp;|&nbsp;
+  <a href="https://www.zonetech.tw" target="_blank" style="color:rgba(255,255,255,0.6);text-decoration:none;">www.zonetech.tw</a>
+  &nbsp;|&nbsp;
+  <a href="https://www.104.com.tw/company/1a2x6bk579" target="_blank" style="color:rgba(255,255,255,0.6);text-decoration:none;">104 徵才頁面</a>
+</footer>
+
+</body>
+</html>
